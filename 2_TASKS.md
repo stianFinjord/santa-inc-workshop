@@ -114,3 +114,5 @@ Alle dataene er oppdiktet for denne workshopen. Personnumrene er falske og tilh�
 - **Steg 4: Bestem hva dere gjør med verdier som mangler eller ser rare ut.**
 - **Steg 5: Regn ut tallene dere trenger per verksted.**
 - **Steg 6: Lag et dashboard som svarer på forretningsspørsmålene.**
+
+**Står dere fast etter steg 4?** Be Genie laste inn `catchup/shifts_clean.parquet`. Den har én rad per vakt, koblet til nissen, verkstedet og timeprisen, så dere kan gå rett til steg 5.
