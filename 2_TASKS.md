@@ -1,94 +1,116 @@
-# Tasks
+# Oppgaver
 
 Julenissen og bedriften Santa Inc har god erfaring med å planlegge jul, men han begynner å gå lei av alt stresset og manuelt arbeid siste ukene mot julaften. En av rådgiverne hans har foreslått å utvikle en dataplattform for å automatisere flere av prosessene, samt å gi bedre innsikt for å kunne ta bedre avgjørelser. Han synes også AI er spennende og ønsker å forberede bedriften for å ta i bruk mer av dette. Santa Inc har bestemt seg for å bruke litt av budsjettet på KPMG og utvikling av en dataplattform, helst med Databricks.
 
-**Your group is the KPMG team.**
-
-Pick one case per group. The cases don't depend on each other.
-
-All the raw files are in **Catalog → workspace → santa → raw** (see *Where to find things* in the README).
+**Dere er KPMG-teamet.** Hver gruppe velger ett case. Casene henger ikke sammen.
 
 ---
 
-## Case 1: Are we on schedule, or should we make other toys?
+## Dataene dere har fått
 
-> "Last year we ran out of the toys children wanted most. Today is 1 December. Will we have enough of every toy by 22 December, or should we change what the workshops make?" — Head of Production, Santa Inc.
+Alle grupper får de samme filene, og en del av jobben er å velge hvilke dere trenger. Filene ligger i **Catalog → workspace → santa → raw** (se *Hvor finner dere ting* i README).
+
+| Fil eller mappe | Hva den inneholder |
+| --- | --- |
+| `wishes/email/` | E-poster fra barn, én fil per dag |
+| `wishes/letters/scanned_letters.csv` | Papirbrev som nissene har skannet |
+| `toys.parquet` | Julenissens offisielle leketøysliste |
+| `postcodes.csv` | Norske postnumre med sted, region og koordinater |
+| `production/` | Leker laget per verksted per dag, én fil per uke |
+| `workshops.csv` | Julenissens 10 verksteder |
+| `warehouses.csv` | Julenissens 3 lagre i Norge |
+| `candidate_cities.csv` | 5 mulige steder for et nytt lager |
+| `elves.csv` | Alle nissene, eksportert fra HR-systemet |
+| `shifts/` | Alle vakter fra stemplingssystemet, én fil per dag |
+| `pay_rates.csv` | Hva en time nissearbeid koster |
+| `satisfaction_survey.csv` | Nissenes kvartalsvise trivselsundersøkelse |
+| `catchup/` | Ferdige tabeller for grupper som står fast |
+
+Alle dataene er oppdiktet for denne workshopen. Personnumrene er falske og tilhører ingen.
+
+## Dette skal dere levere
+
+- **Ett dashboard med et kart** som svarer på forretningsspørsmålene i caset deres.
+- **En pitch på 2 minutter til Julenissen:** Hva fant dere, hva bør Julenissen gjøre, og hvor sikre er dere?
+- **Vær klare til å forklare tre beslutninger.** Fasilitatorene kommer til å spørre *hvorfor*:
+  1. Hvilke filer brukte dere, og hvilke lot dere være?
+  2. Hvordan renset dere dataene?
+  3. Hva gjorde dere med personopplysninger?
+
+---
+
+## Case 1: Er vi i rute, eller bør vi lage andre leker?
+
+> «I fjor gikk vi tom for de lekene barna ønsket seg mest. I dag er det 1. desember. Har vi nok av alle lekene innen 22. desember, eller bør vi endre hva verkstedene lager?» — Produksjonssjef, Santa Inc.
 >
-> "Every child gets one gift: the toy they wanted most." — Santa
+> «Hvert barn får én gave: den leken de ønsket seg mest.» — Julenissen
 
-**The business questions Santa wants answered:**
+**Forretningsspørsmålene Julenissen vil ha svar på:**
 
-1. Which toys do children want most?
-2. Which toys are we short of, and which do we have too many of?
-3. At the current pace, will we have enough of every toy by 22 December?
-4. Where in Norway are the children who won't get their wish?
-5. Which workshop should switch to which toy to close the gap?
+1. Hvilke leker ønsker barna seg mest?
+2. Hvilke leker har vi for lite av, og hvilke har vi for mye av?
+3. Har vi nok av alle lekene innen 22. desember, med dagens tempo?
+4. Hvor i Norge bor barna som ikke får ønsket sitt oppfylt?
+5. Hvilket verksted bør bytte til hvilken leke for å tette gapet?
 
-**How to get there:**
+**Slik kommer dere dit:**
 
-- **Step 1: Decide what data to use.** You don't need every file.
-- **Step 2: Load the data and look at it.** How many emails, letters and production rows are there? Does anything look wrong?
-- **Step 3: Combine the emails and the letters into one wish list.** Children don't always spell toy names the way Santa's toy list does.
-- **Step 4: Decide which wish each child gets.**
-- **Step 5: Decide whether you trust the production numbers.**
-- **Step 6: Decide which columns to connect.** How do you compare what children wished for with what the workshops have made?
-- **Step 7: Make a dashboard that answers the business questions.**
+- **Steg 1: Bestem hvilke data dere skal bruke.** Dere trenger ikke alle filene.
+- **Steg 2: Last inn dataene og se på dem.** Hvor mange e-poster, brev og produksjonsrader finnes det? Ser noe feil ut?
+- **Steg 3: Slå sammen e-postene og brevene til én ønskeliste.** Barn staver ikke alltid leketøysnavnene slik de står på Julenissens liste.
+- **Steg 4: Bestem hvilket ønske hvert barn får.**
+- **Steg 5: Bestem om dere stoler på produksjonstallene.**
+- **Steg 6: Bestem hvilke kolonner dere skal koble sammen.** Hvordan sammenligner dere det barna ønsket seg med det verkstedene har laget?
+- **Steg 7: Lag et dashboard som svarer på forretningsspørsmålene.**
 
-**Stuck after step 4?** Ask Genie to load `catchup/wishes_clean.parquet`. It has one row per child with their #1 wish.
-
----
-
-## Case 2: Where should Santa build the next warehouse?
-
-> "We have warehouses in Oslo, Bergen and Trondheim, and some children wait far too long for their gifts. We can afford one more warehouse. Where should it go?" — Head of Logistics, Santa Inc.
-
-**The business questions Santa wants answered:**
-
-1. Where do the children live, and where are Santa's warehouses today?
-2. Which regions are worst served today?
-3. How many children live more than 300 km from a warehouse?
-4. Which of the 5 candidate cities should get the new warehouse, and how much does it help?
-5. Would your answer change if you measured "worst served" differently?
-
-**How to get there:**
-
-- **Step 1: Decide what data to use.** You don't need every file. Which ones tell you where children and warehouses are?
-- **Step 2: Load the data and look at it.** How many emails and letters are there? Does anything look wrong?
-- **Step 3: Combine the emails and the letters into one list of children.**
-- **Step 4: Decide which columns to connect.** How do you get from a child to a place on the map? And from a warehouse to a place on the map?
-- **Step 5: Decide what to do with children you can't place.** How many are there, and why can't they be placed?
-- **Step 6: Calculate the distance from each child to their nearest warehouse.** We only have straight-line distance, not road distance. Keep that in mind for your answer.
-- **Step 7: Decide what "worst served" means.** For example: the most children far away, the longest average distance, or the most kilometres in total.
-- **Step 8: Make a dashboard that answers the business questions.**
-
-**Stuck after step 5?** Ask Genie to load `catchup/wishes_clean.parquet`. It has one row per child, with location, so you can go straight to step 6.
+**Står dere fast etter steg 4?** Be Genie laste inn `catchup/wishes_clean.parquet`. Den har én rad per barn med det ønsket de vil ha mest.
 
 ---
 
-## Case 3: Are our elves staffed right for the Christmas peak?
+## Case 2: Hvor bør Julenissen bygge det neste lageret?
 
-> "Some workshops have high sick leave and huge overtime bills. One workshop spends Fridays on teambuilding and seems to make fewer toys. Should we cut costs, hire more, or use more consultant elves?" — Head of People, Santa Inc.
+> «Vi har lagre i Oslo, Bergen og Trondheim, og noen barn venter altfor lenge på gavene sine. Vi har råd til ett lager til. Hvor bør det ligge?» — Logistikksjef, Santa Inc.
 
-**Files:** `elves.csv` (HR system), all files in the `shifts` folder (time clock), `workshops.csv`, `pay_rates.csv`, `satisfaction_survey.csv`
+**Forretningsspørsmålene Julenissen vil ha svar på:**
 
-1. Load the HR file and the time clock files. Do the elf IDs and workshop names match between them?
-2. Clean the shifts: status values, missing hours, missing toy counts. What does a missing value actually mean here?
-3. Per workshop: number of elves, sick leave %, overtime hours, toys per hour worked.
-4. Add pay rates and calculate the cost per toy for each workshop.
-5. Dashboard: map of the workshops plus the key numbers side by side.
-6. Pitch: what should Santa do about staffing before Christmas?
+1. Hvor bor barna, og hvor ligger Julenissens lagre i dag?
+2. Hvilke regioner er dårligst dekket i dag?
+3. Hvor mange barn bor mer enn 300 km fra et lager?
+4. Hvilken av de 5 kandidatbyene bør få det nye lageret, og hvor mye hjelper det?
+5. Ville svaret deres blitt et annet hvis dere målte «dårligst dekket» på en annen måte?
 
-**Going further**
+**Slik kommer dere dit:**
 
-- Compare the cost of overtime, consultant elves and permanent hires, month by month. When does each make sense?
-- Does satisfaction relate to sick leave or output? Show the survey in a way that never exposes a single elf.
+- **Steg 1: Bestem hvilke data dere skal bruke.** Dere trenger ikke alle filene. Hvilke forteller hvor barna og lagrene er?
+- **Steg 2: Last inn dataene og se på dem.** Hvor mange e-poster og brev finnes det? Ser noe feil ut?
+- **Steg 3: Slå sammen e-postene og brevene til én liste over barn.**
+- **Steg 4: Bestem hvilke kolonner dere skal koble sammen.** Hvordan kommer dere fra et barn til et sted på kartet? Og fra et lager til et sted på kartet?
+- **Steg 5: Bestem hva dere gjør med barn dere ikke klarer å plassere.** Hvor mange er det, og hvorfor kan de ikke plasseres?
+- **Steg 6: Regn ut avstanden fra hvert barn til nærmeste lager.** Vi har bare avstand i luftlinje, ikke kjøreavstand. Ha det i bakhodet når dere svarer.
+- **Steg 7: Bestem hva «dårligst dekket» betyr.** For eksempel: flest barn langt unna, lengst gjennomsnittlig avstand eller flest kilometer totalt.
+- **Steg 8: Lag et dashboard som svarer på forretningsspørsmålene.**
+
+**Står dere fast etter steg 5?** Be Genie laste inn `catchup/wishes_clean.parquet`. Den har én rad per barn, med sted, så dere kan gå rett til steg 6.
 
 ---
 
-## Before you pitch
+## Case 3: Har nissene riktig bemanning før julerushet?
 
-Be ready to answer three questions about your work:
+> «Noen verksteder har høyt sykefravær og enorme overtidsregninger. Ett verksted bruker fredagene på teambuilding og ser ut til å lage færre leker. Bør vi kutte kostnader, ansette flere eller leie inn flere konsulentnisser?» — HR-sjef, Santa Inc.
 
-1. **Which files did you use**, and which did you leave out?
-2. **How did you clean the data**, and why?
-3. **What did you do with personal data?**
+**Forretningsspørsmålene Julenissen vil ha svar på:**
+
+1. Hvor mye sykefravær og overtid har hvert verksted?
+2. Hvilket verksted lager flest leker per arbeidstime?
+3. Hva koster det å lage én leke på hvert verksted?
+4. Når lønner det seg med overtid, med konsulentnisser og med flere faste nisser?
+5. Henger trivselen sammen med sykefravær eller produksjon?
+
+**Slik kommer dere dit:**
+
+- **Steg 1: Bestem hvilke data dere skal bruke.** Dere trenger ikke alle filene.
+- **Steg 2: Last inn dataene og se på dem.** Hvor mange nisser og vakter finnes det? Ser noe feil ut?
+- **Steg 3: Bestem hvilke kolonner dere skal koble sammen.** Hvordan kobler dere en vakt til riktig nisse og riktig verksted?
+- **Steg 4: Bestem hva dere gjør med verdier som mangler eller ser rare ut.**
+- **Steg 5: Regn ut tallene dere trenger per verksted.**
+- **Steg 6: Lag et dashboard som svarer på forretningsspørsmålene.**

@@ -1,35 +1,35 @@
 # Databricks notebook source
 # MAGIC %md
-# MAGIC # Step 1: load Santa's data
+# MAGIC # Steg 1: Last inn Julenissens data
 # MAGIC
-# MAGIC Run this notebook **once**: click **Run all** at the top. It takes a minute or two.
+# MAGIC Kjør denne notebooken **én gang**: klikk **Run all** øverst. Det tar et par minutter.
 # MAGIC
-# MAGIC It creates a place for the data (a *volume*) and copies all the raw files from this repo into it.
-# MAGIC When it prints **All set!**, go back to the README, create your working notebook, and open `2_TASKS.md`.
+# MAGIC Den lager et sted til dataene (et *volume*) og kopierer alle rådatafilene fra dette repoet dit.
+# MAGIC Når den skriver **Ferdig!**, går dere tilbake til README, lager deres egen notebook og åpner `2_TASKS.md`.
 
 # COMMAND ----------
 
 import os
 import shutil
 
-CATALOG = spark.sql("SELECT current_catalog()").first()[0]  # usually "workspace" in Free Edition
+CATALOG = spark.sql("SELECT current_catalog()").first()[0]  # vanligvis "workspace" i Free Edition
 SCHEMA = "santa"
 VOLUME = "raw"
 
 spark.sql(f"CREATE SCHEMA IF NOT EXISTS {CATALOG}.{SCHEMA}")
 spark.sql(f"CREATE VOLUME IF NOT EXISTS {CATALOG}.{SCHEMA}.{VOLUME}")
 target = f"/Volumes/{CATALOG}/{SCHEMA}/{VOLUME}"
-print("The data will go to:", target)
+print("Dataene havner i:", target)
 
 # COMMAND ----------
 
-# Find the data folder in this repo (it sits next to this notebook)
+# Finn data-mappen i dette repoet (den ligger ved siden av denne notebooken)
 source = os.path.join(os.getcwd(), "data", "raw")
 if not os.path.isdir(source):
     notebook_path = dbutils.notebook.entry_point.getDbutils().notebook().getContext().notebookPath().get()
     source = os.path.join("/Workspace" + os.path.dirname(notebook_path), "data", "raw")
-assert os.path.isdir(source), f"Could not find the data folder. Looked in: {source}"
-print("Copying from:", source)
+assert os.path.isdir(source), f"Fant ikke data-mappen. Lette i: {source}"
+print("Kopierer fra:", source)
 
 # COMMAND ----------
 
@@ -41,16 +41,16 @@ for folder, _, files in os.walk(source):
     for name in files:
         shutil.copyfile(os.path.join(folder, name), os.path.join(destination, name))
         copied += 1
-print(f"Copied {copied} files")
+print(f"Kopierte {copied} filer")
 
 # COMMAND ----------
 
-# Check what is in the volume now
+# Sjekk hva som ligger i volumet nå
 for item in sorted(os.listdir(target)):
     path = os.path.join(target, item)
     count = sum(len(f) for _, _, f in os.walk(path)) if os.path.isdir(path) else 1
-    print(f"{item:<28} {count} file(s)")
+    print(f"{item:<28} {count} fil(er)")
 
-print(f"\nAll set! Use this path in your queries: {target}/")
+print(f"\nFerdig! Dataene ligger i: {target}/")
 if CATALOG != "workspace":
-    print(f"Note: the README and 2_TASKS.md say /Volumes/workspace/santa/raw/. Your data is in {target}/ instead.")
+    print(f"Merk: README og 2_TASKS.md sier /Volumes/workspace/santa/raw/. Dataene deres ligger i {target}/ i stedet.")
