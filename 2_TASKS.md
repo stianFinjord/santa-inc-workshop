@@ -30,6 +30,8 @@ Alle dataene er oppdiktet for denne workshopen. Personnumrene er falske og tilh�
 
 ## Dette skal dere levere
 
+Sett av rundt 25 minutter på slutten til dashboardet og pitchen.
+
 - **Ett dashboard med et kart** som svarer på forretningsspørsmålene i caset deres.
 - **En pitch på 2 minutter til Julenissen:** Hva fant dere, hva bør Julenissen gjøre, og hvor sikre er dere?
 - **Vær klare til å forklare tre beslutninger.** Fasilitatorene kommer til å spørre *hvorfor*:
@@ -103,7 +105,7 @@ Alle dataene er oppdiktet for denne workshopen. Personnumrene er falske og tilh�
 1. Hvor mye sykefravær og overtid har hvert verksted?
 2. Hvilket verksted lager flest leker per arbeidstime?
 3. Hva koster det å lage én leke på hvert verksted?
-4. Når lønner det seg med overtid, med konsulentnisser og med flere faste nisser?
+4. Hva koster overtid, konsulentnisser og faste nisser per leke, og hva ville skjedd hvis et verksted byttet ut konsulentnisser med faste nisser?
 5. Henger trivselen sammen med sykefravær eller produksjon?
 
 **Slik kommer dere dit:**
